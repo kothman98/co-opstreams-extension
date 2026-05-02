@@ -135,7 +135,6 @@
     iframe.id = "coopstreams-frame";
     iframe.src = config.streamUrl;
     iframe.allow = "autoplay; fullscreen; gamepad; pointer-lock";
-    iframe.sandbox = "allow-scripts allow-same-origin allow-forms allow-pointer-lock";
     iframe.style.cssText =
       "position:absolute;top:0;left:0;width:100%;height:100%;border:none;z-index:9000;background:#000;";
     container.appendChild(iframe);
