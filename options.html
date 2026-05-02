@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Co-opStreams</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: #0e0e10;
+      color: #efeff1;
+      padding: 2rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #7d7d8a;
+      margin: 0.3rem 0 0 0;
+    }
+
+  </style>
+</head>
+<body>
+  <div style="text-align:center;padding-top:2rem;">
+    <div style="font-size:1.5rem;font-weight:700;color:#bf94ff;letter-spacing:1px;">Co-opStreams</div>
+    <div id="version" style="font-size:0.8rem;color:#adadb8;margin-top:0.35rem;"></div>
+  </div>
+
+  <div style="margin-top:2.5rem;">
+    <div style="font-size:0.8rem;color:#adadb8;margin-bottom:0.4rem;">Server</div>
+    <div id="status-row" style="display:flex;align-items:center;gap:10px;">
+      <span id="status-dot" style="width:10px;height:10px;border-radius:50%;background:#555;flex-shrink:0;"></span>
+      <span id="status-text" style="font-size:0.9375rem;color:#efeff1;">Checking...</span>
+      <span id="status-ping" style="font-size:0.8rem;color:#adadb8;margin-left:auto;"></span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

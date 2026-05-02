@@ -1,0 +1,88 @@
+/* Co-opStreams HUD overlay — all selectors prefixed with #coopstreams- to
+   avoid collisions with Twitch's own CSS. The HUD is appended as a child of
+   the Twitch player container (position:relative), so absolute positioning
+   is relative to the player area, not the viewport. */
+
+#coopstreams-hud {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  font-family: Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  z-index: 9001;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- YOUR TURN banner ---------- */
+#coopstreams-your-turn {
+  display: none;
+  background: #00c853;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  padding: 14px 0;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+#coopstreams-your-turn.coopstreams-visible {
+  display: block;
+  animation: coopstreams-pulse 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes coopstreams-pulse {
+  from { background: #00c853; }
+  to   { background: #00e676; }
+}
+
+/* ---------- Info row (Playing: x | 20s | Queue: #3) ---------- */
+#coopstreams-info-row {
+  display: flex;
+  align-items: center;
+  padding: 5px 12px 4px 12px;
+  gap: 14px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #efeff1;
+  font-size: 13px;
+}
+
+#coopstreams-controller {
+  font-weight: 600;
+  color: #bf94ff;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#coopstreams-timeleft {
+  font-weight: 700;
+  font-size: 15px;
+  color: #efeff1;
+  min-width: 32px;
+  text-align: right;
+}
+
+#coopstreams-queuepos {
+  font-size: 12px;
+  color: #adadb8;
+  white-space: nowrap;
+}
+
+/* ---------- Countdown progress bar ---------- */
+#coopstreams-countdown-bar {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#coopstreams-countdown-fill {
+  height: 100%;
+  width: 100%;
+  background: #9147ff;
+  /* smooth width changes between 1-second ticks */
+  transition: width 0.85s linear;
+}

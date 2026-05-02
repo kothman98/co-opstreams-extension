@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Co-opStreams",
+  "version": "2026.5.1",
+  "description": "Low-latency crowd-plays game streaming for Twitch. Replaces the Twitch player with a Moonlight game stream and manages viewer turns.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://www.twitch.tv/*",
+    "ws://*/*",
+    "wss://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "remove_twitch_csp",
+        "enabled": true,
+        "path": "dnr_rules.json"
+      }
+    ]
+  }
+}
